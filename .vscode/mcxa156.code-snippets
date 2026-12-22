@@ -1,0 +1,221 @@
+{
+	// Place your SABEM-AGV workspace snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders.
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	//
+	// You can also restrict snippets to specific files using include/exclude patterns:
+	// "Test snippet": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "test",
+	// 	"body": "test('$1', () => {\n\t$0\n});",
+	// 	"include": ["**/*.test.ts", "*.spec.ts"],
+	// 	"exclude": ["**/temp/*.ts"],
+	// 	"description": "Insert test block"
+	// }
+	"Modulo: cabecera publica": {
+		"scope": "c",
+		"prefix": "modulo-h",
+		"body": [
+			"/**",
+			" * @file    ${1:modulo}.h",
+			" * @brief   ${2:Descripción de una línea de lo que hace el módulo.}",
+			" *",
+			" * @details ${3:Descripción más detallada de lo que hace el módulo.}",
+			" *",
+			" * @author  ${4:Nombre del autor} - ${5:correo del autor}",
+			" * @date    ${6:yyyy-mm-dd}",
+			" * @version 1.0",
+			" *",
+			" * @copyright GNU General Public License version 3 or later",
+			" */",
+			"",
+			"/**",
+			" * @defgroup ${7:Modulo} ${8:MODULO} - ${9:Título corto del módulo}",
+			" * @brief    ${2:Descripción de una línea de lo que hace el módulo.}",
+			" */",
+			"",
+			"#ifndef ${10:MODULO}_H",
+			"#define ${10:MODULO}_H",
+			"",
+			"//... librerías de C, de la más general a la más específica",
+			"//... librerías de la asignatura, de la más general a la más específica",
+			"",
+			"// ===== ${7:Modulo} - Constantes Publicas =====",
+			"/**",
+			" * @brief ${11:Qué parametriza este enumerado.}",
+			" * @ingroup ${7:Modulo}",
+			" */",
+			"enum ${12:modulo}_config {",
+			"  k${7:Modulo}${13:Constante} = 0,   //!< ${14:Descripción y unidades.}",
+			"};",
+			"",
+			"// ===== ${7:Modulo} - Tipos Publicos =====",
+			"/**",
+			" * @brief ${15:Qué representa este tipo.}",
+			" * @ingroup ${7:Modulo}",
+			" */",
+			"typedef enum {",
+			"  k${7:Modulo}${16:Valor},           //!< ${17:Descripción.}",
+			"} ${12:modulo}_estado_t;",
+			"",
+			"// ===== ${7:Modulo} - Funciones Publicas =====",
+			"/**",
+			" * @brief ${18:Qué hace la función.}",
+			" * @ingroup ${7:Modulo}",
+			" */",
+			"void ${12:modulo}_inicializar(void);",
+			"",
+			"#endif  // ${10:MODULO}_H",
+			"$0"
+		],
+		"description": "Crear una cabecera pública de módulo con Doxygen, guard, secciones y función de inicialización"
+	},
+	"Modulo: fuente": {
+		"scope": "c",
+		"prefix": "modulo-c",
+		"body": [
+			"/**",
+			" * @file    ${1:modulo}.c",
+			" * @brief   ${2:Descripción de una línea de lo que hace el módulo.}",
+			" *",
+			" * @details ${3:Descripción más detallada de lo que hace el módulo.}",
+			" *",
+			" * @author  ${4:Nombre del autor} - ${5:correo del autor}",
+			" * @date    ${6:yyyy-mm-dd}",
+			" * @version 1.0",
+			" *",
+			" * @copyright GNU General Public License version 3 or later",
+			" */",
+			"",
+			"#include \"${1:modulo}.h\"",
+			"#include <stdint.h>",
+			"//... librerías del microcontrolador y HAL",
+			"//... librerías de C, de la más general a la más específica",
+			"//... librerías de la asignatura, de la más general a la más específica",
+			"",
+			"// ===== ${7:Modulo} - Variables Privadas =====",
+			"",
+			"// ===== ${7:Modulo} - Funciones Publicas =====",
+			"/**",
+			" * @brief   ${8:Qué hace, en una línea.}",
+			" * @ingroup ${7:Modulo}",
+			" *",
+			" * @details ${9:Cómo lo hace y qué deja configurado.}",
+			" */",
+			"void ${1:modulo}_inicializar(void) {",
+			"  $0",
+			"}"
+		],
+		"description": "Crear la fuente de un módulo siguiendo la plantilla C"
+	},
+	"Modulo: module.yml": {
+		"scope": "yaml",
+		"prefix": "modulo-yml",
+		"body": [
+			"# Las rutas son relativas a la carpeta del módulo.",
+			"name: ${1:modulo}",
+			"build:",
+			"  cmake: mcux",
+			"  kconfig: mcux/Kconfig",
+			"  depends:              # Quitar este bloque si no depende de otros módulos",
+			"    - ${2:comun}"
+		],
+		"description": "Crear mcux/module.yml; las dependencias son solo otros módulos de la asignatura"
+	},
+	"Modulo: Kconfig": {
+		"scope": "kconfig",
+		"prefix": "modulo-kconfig",
+		"body": [
+			"config MCUX_COMPONENT_${1:NOMBRE}",
+			"    bool \"${2:Descripción corta del módulo}\"",
+			"    select MCUX_COMPONENT_COMUN",
+			"    select MCUX_COMPONENT_driver.common",
+			"    select MCUX_COMPONENT_driver.${3:gpio}",
+			"    help",
+			"      ${4:Descripción de lo que hace el módulo.}"
+		],
+		"description": "Crear la opción Kconfig del módulo; quitar COMUN si no lo usa y añadir un select por driver SDK"
+	},
+	"Modulo: CMakeLists.txt": {
+		"scope": "cmake",
+		"prefix": "modulo-cmake",
+		"body": [
+			"if(CONFIG_MCUX_COMPONENT_${1:NOMBRE})",
+			"    mcux_add_source(",
+			"        BASE_PATH \\${CMAKE_CURRENT_LIST_DIR}/..",
+			"        SOURCES src/${2:modulo}.c",
+			"                inc/${2:modulo}.h",
+			"    )",
+			"    mcux_add_include(",
+			"        BASE_PATH \\${CMAKE_CURRENT_LIST_DIR}/..",
+			"        INCLUDES inc",
+			"    )",
+			"endif()",
+			"$0"
+		],
+		"description": "Crear mcux/CMakeLists.txt con las fuentes y cabeceras públicas del módulo"
+	},
+	"Modulo: ejemplo": {
+		"scope": "c",
+		"prefix": "modulo-ejemplo",
+		"body": [
+			"/**",
+			" * @file    ejemplo_${1:modulo}.c",
+			" * @brief   Ejemplo de uso del módulo ${1:modulo}.",
+			" *",
+			" * Copiar como main.c en modulos_prueba y activar en prj.conf:",
+			" *     CONFIG_MCUX_COMPONENT_${2:NOMBRE}=y",
+			" *",
+			" * @author  ${3:Nombre del autor} - ${4:correo del autor}",
+			" * @date    ${5:yyyy-mm-dd}",
+			" * @version 1.0",
+			" *",
+			" * @copyright GNU General Public License version 3 or later",
+			" */",
+			"",
+			"#include \"app.h\"  // BOARD_InitHardware()",
+			"#include \"${1:modulo}.h\"",
+			"",
+			"int main(void) {",
+			"  BOARD_InitHardware();",
+			"  ${1:modulo}_inicializar();",
+			"",
+			"  while (1) {",
+			"  }",
+			"}",
+			"$0"
+		],
+		"description": "Crear un ejemplo ejecutable del módulo para copiar como main.c en modulos_prueba"
+	},
+	"Modulo: README": {
+		"scope": "markdown",
+		"prefix": "modulo-readme",
+		"body": [
+			"# Módulo `${1:modulo}`",
+			"",
+			"${2:Descripción breve de lo que hace el módulo.}",
+			"",
+			"- **Activación:** `CONFIG_MCUX_COMPONENT_${3:NOMBRE}=y` en `prj.conf`.",
+			"- **Depende de:** ${4:módulos propios y drivers del SDK}.",
+			"- **Opciones:** ${5:ninguna}.",
+			"- **Ejemplo:** `ejemplos/ejemplo_${1:modulo}.c` (con `${3:NOMBRE}`).",
+			"",
+			"Detalles: comentarios de `inc/${1:modulo}.h`. Cómo funcionan los módulos: [../README.md](../README.md).",
+			"$0"
+		],
+		"description": "Crear el README breve de un módulo con activación, dependencias, opciones y ejemplo"
+	}
+}
