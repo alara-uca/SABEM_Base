@@ -5,15 +5,13 @@ sensores, los motores...) es un **módulo**: una carpeta dentro de `modulos/` qu
 **una línea en `prj.conf`**. Esta guía explica qué hay detrás de esa línea, cómo usar un módulo
 que ya existe y cómo crear uno nuevo. Tenla a mano en todas las prácticas.
 
----
-
 ## 1. Qué es un módulo y por qué se trabaja así
 
 Un proyecto del SDK de NXP no compila todo lo que hay en sus carpetas: compila lo que **está
 activado**. Los drivers del propio SDK (GPIO, FlexIO, I2C...) funcionan así, y nuestros módulos
 también. Hay tres piezas:
 
-*Figura 1 – Cómo se decide qué se compila*
+*Figura 1 - Cómo se decide qué se compila*
 
 ```text
    prj.conf                      Kconfig del módulo                  CMakeLists.txt del módulo
@@ -37,8 +35,6 @@ memoria, y no hay que buscar a mano qué drivers del SDK hacen falta.
 > [!NOTE]
 > El `CMakeLists.txt` del proyecto base ya trae preparado el registro de la carpeta `modulos/`:
 > busca dentro de ella toda carpeta que tenga `mcux/module.yml` y la da de alta como módulo.
-
----
 
 ## 2. Usar un módulo que ya existe
 
@@ -71,17 +67,15 @@ Para **desactivar** un módulo, pon la línea a `n` (`CONFIG_MCUX_COMPONENT_LCD=
 ### 2.1 Cómo comprobar que funciona
 
 | Dónde mirar | Qué tiene que aparecer |
-|---|---|
+| --- | --- |
 | Salida de la configuración (panel *Output* → *CMake*) | Una línea `Add external module <nombre> ...` por cada módulo que hay en `modulos/` (esté activado o no). Si falta, la carpeta no está o no tiene `mcux/module.yml`. |
 | `debug/.config` | `CONFIG_MCUX_COMPONENT_<NOMBRE>=y` para el módulo que has pedido y para los que ha activado él solo. |
 | Salida de la compilación | Sin errores ni avisos. Al final, el tamaño del programa (*text*, *data*, *bss*). |
 | La placa | Lo que diga el ejemplo del módulo. |
 
----
-
 ## 3. Cómo es la carpeta de un módulo
 
-*Figura 2 – Carpeta de un módulo*
+*Figura 2 - Carpeta de un módulo*
 
 ```text
 modulos/
@@ -101,8 +95,6 @@ modulos/
 
 Una carpeta **sin** `mcux/` no es un módulo: sólo agrupa otros. Es el caso de `modulos/lcd/`,
 que contiene los módulos `lcd_panel`, `lcd`, `lcd_tactil` y `lcd_lvgl`.
-
----
 
 ## 4. Crear un módulo nuevo
 
@@ -125,7 +117,7 @@ build:
 ```
 
 | Línea | Qué significa |
-|---|---|
+| --- | --- |
 | `name: leds` | Nombre del módulo. Igual que su carpeta, en minúsculas y **único en todo el proyecto**. |
 | `cmake: mcux` | Carpeta donde está su `CMakeLists.txt`, contada desde la carpeta del módulo. |
 | `kconfig: mcux/Kconfig` | Fichero `Kconfig` del módulo, contado desde la carpeta del módulo. |
@@ -147,7 +139,7 @@ config MCUX_COMPONENT_LEDS
 ```
 
 | Línea | Qué significa |
-|---|---|
+| --- | --- |
 | `config MCUX_COMPONENT_LEDS` | Nombre de la opción: `MCUX_COMPONENT_` + nombre del módulo **en mayúsculas**. En `prj.conf` se escribe con `CONFIG_` delante: `CONFIG_MCUX_COMPONENT_LEDS=y`. |
 | `bool "..."` | Es una opción de sí o no (`y`/`n`), con una descripción corta. |
 | `select MCUX_COMPONENT_COMUN` | Al activar `leds`, se activa solo el módulo `comun`. |
@@ -212,7 +204,7 @@ endif()
 ```
 
 | Línea | Qué significa |
-|---|---|
+| --- | --- |
 | `if(CONFIG_MCUX_COMPONENT_LEDS)` | Sólo se compila si el módulo está activado. Aquí **sí** se escribe `CONFIG_` delante. |
 | `BASE_PATH ${CMAKE_CURRENT_LIST_DIR}/..` | Las rutas que siguen se cuentan desde la carpeta del módulo (la que contiene a `mcux/`). Así funciona aunque muevas el módulo de sitio. |
 | `mcux_add_source(... SOURCES ...)` | Los ficheros del módulo que se añaden al proyecto: todos sus `.c` y `.h`, salvo los ejemplos. |
@@ -237,7 +229,21 @@ endif()
    cosa. Si compila igual, queda una copia de la cabecera o del `.c` fuera de la carpeta del
    módulo.
 
----
+### 4.5 Snippets de VS Code
+
+En el workspace de SABEM-AGV, escribe el prefijo del fichero y acepta la sugerencia para insertar
+su estructura inicial. Los snippets están en `.vscode/mcxa156.code-snippets`; revisa y adapta
+dependencias, drivers e identificadores al módulo concreto.
+
+| Prefijo | Inserta |
+| --- | --- |
+| `modulo-h` | Cabecera pública `.h` con Doxygen, guard, secciones y función de inicialización |
+| `modulo-c` | Fuente `.c` con cabecera, includes, secciones y función de inicialización |
+| `modulo-yml` | `mcux/module.yml` |
+| `modulo-kconfig` | Opción base de `mcux/Kconfig` |
+| `modulo-cmake` | `mcux/CMakeLists.txt` |
+| `modulo-ejemplo` | Ejemplo `.c` para copiar como `main.c` en `modulos_prueba` |
+| `modulo-readme` | README breve del módulo |
 
 ## 5. El `README.md` del módulo
 
@@ -256,14 +262,12 @@ Encender, apagar y conmutar los LED de la placa.
 Detalles: comentarios de `inc/leds.h`.
 ```
 
----
-
 ## 6. Errores frecuentes
 
-*Tabla 1 – Síntomas, causa y solución*
+*Tabla 1 - Síntomas, causa y solución*
 
 | Síntoma | Causa probable | Solución |
-|---|---|---|
+| --- | --- | --- |
 | `fatal error: lcd.h: No such file or directory` (o la cabecera de otro módulo, o `tipos.h`) | El módulo no está activado en `prj.conf`, o se activó pero no se borró la caché: sus cabeceras sólo se añaden al proyecto si está activado | Añade la línea en `prj.conf`, borra la caché y compila |
 | `undefined reference to '...'` (una función del módulo) al enlazar | La cabecera se encuentra pero el `.c` no se compila: falta en `SOURCES` del `CMakeLists.txt` del módulo, o hay una copia de la cabecera fuera del módulo | Revisa el apartado 4.3 y busca copias sueltas del `.h` |
 | Al configurar sale `prj.conf:<línea>: warning: attempt to assign the value 'y' to the undefined symbol MCUX_COMPONENT_X` | La carpeta del módulo no está en `modulos/`, le falta `mcux/`, o el nombre no coincide con el del `Kconfig` | Copia la carpeta completa; revisa el nombre en mayúsculas |
