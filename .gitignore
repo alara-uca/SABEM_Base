@@ -12,6 +12,12 @@ Release/
 *.map
 *.lst
 *.su
+*.bak
+
+# --- Salida de CMake ---
+**/build/**
+CMakeFiles/
+CMakeCache.txt
 
 # mcux_include.json lleva rutas personales (C:/Users/<usuario>/...) y el proyecto funciona
 # igual sin el: la extension lo regenera. No se sube.
@@ -36,5 +42,15 @@ Thumbs.db
 .DS_Store
 
 # --- Credenciales, nunca al repositorio ---
-*_credenciales.*
+# No subir credenciales ni configuraciones locales de los equipos.
+*credenciales*
+*secretos*
+!secretos_ejemplo.h
+.env
+.env.*
 wifi_config_local.h
+mqtt_config_local.h
+
+# --- Caché de Python ---
+__pycache__/
+*.pyc
